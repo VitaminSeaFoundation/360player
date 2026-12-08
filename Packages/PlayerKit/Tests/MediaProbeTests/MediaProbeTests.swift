@@ -111,7 +111,7 @@ struct MediaProbeTests {
     }
 
     @Test func missingMoovThrows() async {
-        let data = MP4.box("ftyp", Data("isom".utf8) + MP4.zeros(4))
+        let data = MP4.box("ftyp", MP4.cat([Data("isom".utf8), MP4.zeros(4)]))
         await #expect(throws: BoxParseError.noMovieBox) {
             _ = try await BoxParser.readMovieBox(from: DataSource(data: data, name: "x.mp4"))
         }
