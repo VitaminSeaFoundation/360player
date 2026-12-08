@@ -45,6 +45,11 @@ Local SSD (decode-bound):
 | Insta360 .INSV, 2 × HEVC 3840², 50 fps | B2 | 3840×3840 ×2 | 200.9 | 4.02x | 156 ms | 75 MB | 0 |
 | Insta360 .INSV, 2 × HEVC 3840², 50 fps | B1 | 7680×3840 packed | 195.5 | 3.91x | 84 ms | 78 MB | 0 |
 | Insta360 .LRV, HEVC 2048×1024, 25 fps | A | 2048×1024 | 2579.5 | 103x | 85 ms | 30 MB | 0 |
+| X5 .INSV, 2 × HEVC 5632² (8K), 29.97 fps | B2 | 5632×5632 ×2 | 91.7 | 3.06x | 96 ms | 92 MB | 0 |
+| X5 .INSV, 2 × HEVC 5632² (8K), 29.97 fps | B1 | 11264×5632 packed | 91.8 | 3.06x | 74 ms | 95 MB | 0 |
+| X6 .INSV, 2 × HEVC 3840², 50 fps (re-run) | B2 | 3840×3840 ×2 | 199.6 | 3.99x | 61 ms | 75 MB | 0 |
+| X6 .INSV, 2 × HEVC 3840², 50 fps (re-run) | B1 | 7680×3840 packed | 195.2 | 3.90x | 100 ms | 80 MB | 0 |
+| X5 .LRV, H.264 1664×832, 29.97 fps | A | 1664×832 | 1755.5 | 58.6x | 20 ms | 41 MB | 0 |
 
 DJI Avata 360 .OSV over SMB from the NAS (2 × HEVC 3840², detected as Avata 360 from udta):
 
@@ -60,7 +65,7 @@ DJI Avata 360 .OSV over SMB from the NAS (2 × HEVC 3840², detected as Avata 36
 | 29.97 fps clip D | B1 | 136.0 | 4.54x | 285 ms | 62 MB | 0 |
 
 NAS over SMB (network-bound, not a decode measurement): X6 .INSV 8.8 fps (B2) and 8.9 fps (B1), first frame 21 to 24 s;
-X5 .LRV 99.8 fps; X6 .LRV 71.3 fps; X5 .INSV (2 × 5632²) did not finish within 3 minutes.
+X5 .LRV 99.8 fps; X6 .LRV 71.3 fps.
 
 Findings so far:
 
@@ -76,7 +81,6 @@ Findings so far:
 
 | Device | Clip | Engine | Decode fps | Real-time factor | First frame | Peak memory | Thermal after 10 min |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mac (local) | X5 .INSV 2 × 5632² | B1, B2 | | | | | |
 | iPhone | X6 .INSV 2 × 3840² 50 fps | B1, B2 | | | | | |
 | iPhone | X5 .INSV 2 × 5632² | B1, B2 | | | | | |
 | iPhone | Avata 360 .OSV | B1, B2 | | | | | |
