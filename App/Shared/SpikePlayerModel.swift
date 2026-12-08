@@ -100,7 +100,7 @@ final class SpikePlayerModel {
         provider?.pause()
         renderer?.frameProvider = nil
         renderer?.reset()
-        let asset = AVURLAsset(url: url)
+        let asset = MediaAsset.make(url: url)
         var effective = d
         let p: any FrameProvider
         switch (backend, d.layout) {

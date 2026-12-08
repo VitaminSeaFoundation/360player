@@ -33,7 +33,7 @@ public enum DecodeBenchmark {
     public static func run(url: URL, kind: BackendKind, maxSeconds: Double = 10,
                            lensTrackIDs: (Int32, Int32)? = nil) async throws -> BenchmarkResult {
         let opened = CACurrentMediaTime()
-        let asset = AVURLAsset(url: url)
+        let asset = MediaAsset.make(url: url)
         let tracks = try await asset.loadTracks(withMediaType: .video)
         guard let first = tracks.first else { throw EngineError.noVideoTrack }
         let (size, rate) = try await first.load(.naturalSize, .nominalFrameRate)
