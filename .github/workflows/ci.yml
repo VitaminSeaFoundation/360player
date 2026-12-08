@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package-tests:
+    name: PlayerKit tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - name: Swift version
+        run: swift --version
+      - name: Build and test
+        run: swift test --package-path Packages/PlayerKit
+
+  app-build:
+    name: App builds (macOS, iOS Simulator)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: cd App && xcodegen
+      - name: Build macOS
+        run: >
+          xcodebuild -project App/Player360.xcodeproj -scheme Player360-macOS
+          -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Build iOS Simulator
+        run: >
+          xcodebuild -project App/Player360.xcodeproj -scheme Player360-iOS
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

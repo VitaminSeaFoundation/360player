@@ -25,3 +25,28 @@ Xcode 26, macOS 26 to build. Swift 6, Metal, AVFoundation and VideoToolbox only 
 ## Sample footage
 
 Clips are never committed. Put short clips in `SampleClips/` at the repo root (gitignored); corpus tests skip when it is missing.
+
+## Repository layout
+
+```
+Packages/PlayerKit/       Swift package with all player logic, one target per module:
+  MediaSource             where bytes come from (local files now, network later), camera file naming
+  MediaProbe              MP4 box parser and format detection -> MediaDescriptor
+  LensKit                 fisheye lens model and per-camera profiles (JSON)
+  ProjectionMath          Swift mirror of the shader maths, unit tested
+  RendererShared          ShaderTypes.h shared by Swift and Metal
+  ViewControl             camera state, drag/pinch/keys, inertia, gyro
+  PlaybackEngine          decode back-ends A (AVPlayer), B1 (compositor), B2 (own readers), benchmark
+  SphereRenderer          Metal projection shader and MTKView host
+  Spike                   `spike` command-line tool for Phase 0 measurements
+App/                      SwiftUI app shells for macOS and iOS/iPadOS (XcodeGen: App/project.yml)
+docs/spike.md             Phase 0 plan and results
+```
+
+## Build
+
+```sh
+swift test --package-path Packages/PlayerKit        # unit tests
+brew install xcodegen && (cd App && xcodegen)       # generate App/Player360.xcodeproj
+open App/Player360.xcodeproj
+```

@@ -1,0 +1,36 @@
+{
+  "model": "insta360-x4",
+  "verified": false,
+  "notes": "Insta360 X4: placeholder (guess). Equidistant 200 degree lenses, centred circles. To be fitted against sample footage.",
+  "front": {
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "radius": 0.5,
+    "fovDegrees": 200,
+    "k": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "yawDegrees": 0,
+    "pitchDegrees": 0,
+    "rollDegrees": 0
+  },
+  "back": {
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "radius": 0.5,
+    "fovDegrees": 200,
+    "k": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "yawDegrees": 180,
+    "pitchDegrees": 0,
+    "rollDegrees": 0
+  },
+  "blendBandDegrees": 8
+}

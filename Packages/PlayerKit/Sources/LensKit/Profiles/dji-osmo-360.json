@@ -1,0 +1,36 @@
+{
+  "model": "dji-osmo-360",
+  "verified": false,
+  "notes": "DJI Osmo 360: placeholder (guess). Equidistant 195 degree lenses, centred circles. To be fitted against sample footage.",
+  "front": {
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "radius": 0.5,
+    "fovDegrees": 195,
+    "k": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "yawDegrees": 0,
+    "pitchDegrees": 0,
+    "rollDegrees": 0
+  },
+  "back": {
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "radius": 0.5,
+    "fovDegrees": 195,
+    "k": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "yawDegrees": 180,
+    "pitchDegrees": 0,
+    "rollDegrees": 0
+  },
+  "blendBandDegrees": 8
+}
