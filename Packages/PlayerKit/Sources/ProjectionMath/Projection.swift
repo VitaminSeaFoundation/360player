@@ -46,8 +46,9 @@ public enum Projection {
     /// VR180: longitude limited to ±90°. Returns nil for directions behind the viewer.
     public static func halfEquirectUV(_ d: SIMD3<Float>) -> SIMD2<Float>? {
         let lon = longitude(d)
-        guard abs(lon) <= .pi / 2 else { return nil }
-        return SIMD2(lon / .pi + 0.5, 0.5 - latitude(d) / .pi)
+        // Small tolerance: atan2 at exactly ±90° can round just past Float.pi / 2.
+        guard abs(lon) <= .pi / 2 + 1e-5 else { return nil }
+        return SIMD2(max(0, min(1, lon / .pi + 0.5)), 0.5 - latitude(d) / .pi)
     }
 
     /// Restricts a full-frame UV to the left (or top) eye of a stereo frame.
